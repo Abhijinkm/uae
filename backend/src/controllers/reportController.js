@@ -1,16 +1,18 @@
 const { Student, StudentMembership, Attendance, Payment, Branch } = require('../models');
 const { formatDate } = require('../utils/dateUtils');
 
+const isClean = (v) => v !== undefined && v !== null && v !== 'undefined' && v !== 'null' && v !== 'all' && String(v).trim() !== '';
+
 // @desc    Daily attendance report
 // @route   GET /api/reports/daily-attendance
 // @access  Private
 async function getDailyAttendanceReport(req, res) {
   try {
     const { date, branch } = req.query;
-    const targetDate = date ? formatDate(new Date(date)) : formatDate(new Date());
+    const targetDate = isClean(date) ? formatDate(new Date(date)) : formatDate(new Date());
 
     const filter = { date: targetDate };
-    if (branch) filter.branch = branch;
+    if (isClean(branch)) filter.branch = branch;
 
     const records = await Attendance.find(filter)
       .populate('student', 'name studentId phone branch batch')
@@ -62,7 +64,7 @@ async function getMonthlyFeeReport(req, res) {
     const filter = {
       paymentDate: { $gte: startOfMonth, $lte: endOfMonth }
     };
-    if (branch) filter.branch = branch;
+    if (isClean(branch)) filter.branch = branch;
 
     const payments = await Payment.find(filter)
       .populate('student', 'name studentId phone')

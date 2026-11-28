@@ -21,6 +21,8 @@ async function generateStudentId() {
   return studentId;
 }
 
+const isClean = (v) => v !== undefined && v !== null && v !== 'undefined' && v !== 'null' && v !== 'all' && String(v).trim() !== '';
+
 // @desc    Get all students with filters & search
 // @route   GET /api/students
 // @access  Private
@@ -29,13 +31,13 @@ async function getStudents(req, res) {
     const { search, branch, batch, status, packageId, art } = req.query;
     const filter = {};
 
-    if (branch) filter.branch = branch;
-    if (batch) filter.batch = batch;
-    if (status) filter.status = status;
-    if (packageId) filter.currentPackage = packageId;
-    if (art) filter.art = art;
+    if (isClean(branch)) filter.branch = branch;
+    if (isClean(batch)) filter.batch = batch;
+    if (isClean(status)) filter.status = status;
+    if (isClean(packageId)) filter.currentPackage = packageId;
+    if (isClean(art)) filter.art = art;
 
-    if (search && search.trim()) {
+    if (isClean(search)) {
       const q = search.trim();
       filter.$or = [
         { name: { $regex: q, $options: 'i' } },

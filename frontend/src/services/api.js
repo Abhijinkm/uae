@@ -4,6 +4,17 @@ function getToken() {
   return localStorage.getItem('samurai_token');
 }
 
+function buildQuery(params = {}) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== null && value !== '' && value !== 'undefined' && value !== 'null' && value !== 'all') {
+      query.append(key, value);
+    }
+  }
+  const str = query.toString();
+  return str ? `?${str}` : '';
+}
+
 async function request(endpoint, options = {}) {
   const token = getToken();
   const headers = {
@@ -49,10 +60,7 @@ export const api = {
   getDashboardStats: () => request('/dashboard/stats'),
 
   // Students
-  getStudents: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return request(`/students${query ? `?${query}` : ''}`);
-  },
+  getStudents: (params = {}) => request(`/students${buildQuery(params)}`),
   getStudentById: (id) => request(`/students/${id}`),
   createStudent: (studentData) =>
     request('/students', {
@@ -75,10 +83,7 @@ export const api = {
     }),
 
   // Attendance
-  getDailyAttendance: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return request(`/attendance${query ? `?${query}` : ''}`);
-  },
+  getDailyAttendance: (params = {}) => request(`/attendance${buildQuery(params)}`),
   markAttendance: (records, date) =>
     request('/attendance/mark', {
       method: 'POST',
@@ -120,10 +125,7 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(paymentData)
     }),
-  getPayments: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return request(`/payments${query ? `?${query}` : ''}`);
-  },
+  getPayments: (params = {}) => request(`/payments${buildQuery(params)}`),
   getPaymentReceipt: (id) => request(`/payments/${id}/receipt`),
 
   // Reminders
@@ -140,14 +142,8 @@ export const api = {
   getReminderLogs: () => request('/reminders/logs'),
 
   // Reports
-  getDailyAttendanceReport: (params) => {
-    const q = new URLSearchParams(params).toString();
-    return request(`/reports/daily-attendance?${q}`);
-  },
-  getMonthlyFeeReport: (params) => {
-    const q = new URLSearchParams(params).toString();
-    return request(`/reports/monthly-fees?${q}`);
-  },
+  getDailyAttendanceReport: (params = {}) => request(`/reports/daily-attendance${buildQuery(params)}`),
+  getMonthlyFeeReport: (params = {}) => request(`/reports/monthly-fees${buildQuery(params)}`),
   getPendingFeeReport: () => request('/reports/pending-fees'),
   getExpiredMembershipsReport: () => request('/reports/expired-memberships'),
   getBranchPerformanceReport: () => request('/reports/branch-performance'),

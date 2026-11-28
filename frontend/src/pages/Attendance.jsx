@@ -19,6 +19,7 @@ export default function Attendance() {
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().slice(0, 10));
   const [selectedBranch, setSelectedBranch] = useState('');
   const [selectedBatch, setSelectedBatch] = useState('');
+  const [selectedStatus, setSelectedStatus] = useState('all');
   const [search, setSearch] = useState('');
 
   const [branches, setBranches] = useState([]);
@@ -40,7 +41,8 @@ export default function Attendance() {
         date: selectedDate,
         branch: selectedBranch || undefined,
         batch: selectedBatch || undefined,
-        search: search || undefined
+        status: selectedStatus === 'all' ? undefined : selectedStatus,
+        search: search && search.trim() ? search.trim() : undefined
       });
 
       if (res.success) {
@@ -73,7 +75,7 @@ export default function Attendance() {
 
   useEffect(() => {
     loadAttendance();
-  }, [selectedDate, selectedBranch, selectedBatch]);
+  }, [selectedDate, selectedBranch, selectedBatch, selectedStatus]);
 
   const handleStatusChange = (studentId, newStatus) => {
     setLocalMarks(prev => ({
@@ -245,17 +247,53 @@ export default function Attendance() {
             ))}
           </select>
 
+          {/* Status filter */}
+          <select
+            value={selectedStatus}
+            onChange={(e) => setSelectedStatus(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-xs font-medium focus:outline-none"
+          >
+            <option value="all">All Statuses (Active & Inactive)</option>
+            <option value="active">Active Only</option>
+            <option value="inactive">Inactive / Expired</option>
+          </select>
+
           {/* Search box */}
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-gray-400" />
+          <div className="relative flex items-center">
+            <Search className="w-3.5 h-3.5 absolute left-3 text-gray-400 pointer-events-none" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && loadAttendance()}
               placeholder="Search student..."
-              className="pl-8 pr-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-xs focus:outline-none"
+              className="pl-8 pr-16 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-xs focus:outline-none"
             />
+            {search && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch('');
+                  // Trigger reload with cleared search
+                  setTimeout(() => {
+                    api.getDailyAttendance({
+                      date: selectedDate,
+                      branch: selectedBranch || undefined,
+                      batch: selectedBatch || undefined,
+                      status: selectedStatus === 'all' ? undefined : selectedStatus
+                    }).then(res => {
+                      if (res.success) {
+                        setAttendanceSheet(res.data);
+                        setStats(res.stats || {});
+                      }
+                    });
+                  }, 0);
+                }}
+                className="absolute right-2 text-[10px] text-gray-400 hover:text-gray-600 font-bold px-1.5 py-0.5 rounded"
+              >
+                Clear
+              </button>
+            )}
           </div>
         </div>
 
@@ -304,7 +342,8 @@ export default function Attendance() {
               ) : attendanceSheet.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-gray-400">
-                    No active students found for selected batch/branch.
+                    <Users className="w-8 h-8 mx-auto mb-2 opacity-40" />
+                    No students found matching the selected filters.
                   </td>
                 </tr>
               ) : (
@@ -330,9 +369,16 @@ export default function Attendance() {
                             )}
                           </div>
                           <div>
-                            <p className="font-bold text-gray-900 dark:text-white leading-tight">
-                              {item.name}
-                            </p>
+                            <div className="flex items-center gap-2">
+                              <p className="font-bold text-gray-900 dark:text-white leading-tight">
+                                {item.name}
+                              </p>
+                              {item.studentStatus === 'inactive' && (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-500/10 text-gray-400">
+                                  Inactive
+                                </span>
+                              )}
+                            </div>
                             <p className="text-[11px] text-gray-400">
                               {item.batch?.name || 'Class Session'}
                             </p>
@@ -347,10 +393,13 @@ export default function Attendance() {
 
                       {/* Membership Attendance Tracking Info */}
                       <td className="py-3 px-4">
-                        <div className="text-xs">
-                          <span className="font-semibold text-gray-900 dark:text-white">
-                            {item.packageName}
-                          </span>
+                        <div className="text-xs space-y-0.5">
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold text-gray-900 dark:text-white">
+                              {item.packageName}
+                            </span>
+                            <StatusBadge status={item.membershipStatus} />
+                          </div>
                           <span className="block text-[11px] text-gray-400">
                             Attended: {item.attendedClasses} classes
                             {item.classLimit ? ` (Remaining: ${item.remainingClasses})` : ' (Unlimited)'}

@@ -166,6 +166,19 @@
       "_id": "a1372a0762e8cd0a63fa51ec",
       "createdAt": "2026-11-20T14:38:43.480Z",
       "updatedAt": "2026-11-20T14:38:43.480Z"
+    },
+    {
+      "name": "riswan",
+      "email": "riswanpk@gmail.com",
+      "password": "$2a$10$TyTNb0LFgU3BiSJQszq6AeQ2ej0b3n8kfj8vx00m8g2agMIJOuIUy",
+      "role": "student",
+      "studentId": "efd07d2edcfa6e16b1b5f9f5",
+      "phone": "8492938472",
+      "branch": null,
+      "isActive": true,
+      "_id": "c17d4d45002535aefa1f38a4",
+      "createdAt": "2026-11-25T11:55:14.342Z",
+      "updatedAt": "2026-11-25T11:55:14.342Z"
     }
   ],
   "Branch": [
@@ -373,14 +386,14 @@
       "classLimit": null,
       "attendedClasses": 10,
       "remainingClasses": null,
-      "status": "expiring_soon",
+      "status": "expired",
       "paymentStatus": "paid",
       "totalPaid": 120,
       "balanceDue": 0,
       "cycleNumber": 1,
       "_id": "aab4389c2f7f79a58c8f7b1b",
       "createdAt": "2026-11-19T18:35:16.922Z",
-      "updatedAt": "2026-11-19T18:35:16.929Z"
+      "updatedAt": "2026-11-25T11:52:57.572Z"
     },
     {
       "student": "85057c8270c8ee94777062f6",
@@ -393,14 +406,14 @@
       "classLimit": null,
       "attendedClasses": 12,
       "remainingClasses": null,
-      "status": "expiring_soon",
+      "status": "expired",
       "paymentStatus": "paid",
       "totalPaid": 120,
       "balanceDue": 0,
       "cycleNumber": 1,
       "_id": "172c8f92cdc590a18ecc6abf",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.929Z"
+      "updatedAt": "2026-11-25T11:52:57.575Z"
     },
     {
       "student": "83d5d163e9b82d068ce5facf",
@@ -413,14 +426,14 @@
       "classLimit": null,
       "attendedClasses": 12,
       "remainingClasses": null,
-      "status": "active",
+      "status": "expiring_soon",
       "paymentStatus": "paid",
       "totalPaid": 120,
       "balanceDue": 0,
       "cycleNumber": 1,
       "_id": "68e4ec5a88bccd4e115d511c",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.929Z"
+      "updatedAt": "2026-11-25T11:52:57.575Z"
     },
     {
       "student": "93f8ddd80cebecd916b9b18d",
@@ -513,14 +526,14 @@
       "classLimit": null,
       "attendedClasses": 11,
       "remainingClasses": null,
-      "status": "expiring_soon",
+      "status": "expired",
       "paymentStatus": "paid",
       "totalPaid": 120,
       "balanceDue": 0,
       "cycleNumber": 1,
       "_id": "616e60fd690dae9e60fac2c3",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.930Z"
+      "updatedAt": "2026-11-25T11:52:57.575Z"
     },
     {
       "student": "6b2dcf96f9be2ed02e0978ad",
@@ -551,7 +564,7 @@
       "expiryDate": "2026-12-20T07:59:59.999Z",
       "nextRenewalDate": "2026-12-20T07:59:59.999Z",
       "classLimit": null,
-      "attendedClasses": 0,
+      "attendedClasses": 1,
       "remainingClasses": null,
       "status": "active",
       "paymentStatus": "paid",
@@ -561,7 +574,7 @@
       "notes": "Initial registration package - Muay Thai",
       "_id": "5a04d03fb3fe4cbcd781c505",
       "createdAt": "2026-11-20T06:02:39.052Z",
-      "updatedAt": "2026-11-20T06:02:39.052Z"
+      "updatedAt": "2026-11-28T07:33:24.463Z"
     },
     {
       "student": "c560e397972fc212de5c1951",
@@ -667,6 +680,27 @@
       "_id": "28c97a30e2f14fe5a2c9f246",
       "createdAt": "2026-11-20T14:38:43.129Z",
       "updatedAt": "2026-11-20T14:38:43.129Z"
+    },
+    {
+      "student": "efd07d2edcfa6e16b1b5f9f5",
+      "package": "e11052af8dfbc802dce09f3c",
+      "packageName": "6 Months Half-Year Elite",
+      "packageAmount": 580,
+      "startDate": "2026-11-25T00:00:00.000Z",
+      "expiryDate": "2027-05-25T06:59:59.999Z",
+      "nextRenewalDate": "2027-05-25T06:59:59.999Z",
+      "classLimit": null,
+      "attendedClasses": 0,
+      "remainingClasses": null,
+      "status": "active",
+      "paymentStatus": "paid",
+      "totalPaid": 580,
+      "balanceDue": 0,
+      "cycleNumber": 1,
+      "notes": "Initial registration package - Karate",
+      "_id": "ac52e416b33fd86acbdb5b52",
+      "createdAt": "2026-11-25T11:55:14.064Z",
+      "updatedAt": "2026-11-25T11:55:14.064Z"
     }
   ],
   "Student": [
@@ -703,10 +737,10 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "be3a1775dd1b2755db71c053",
       "instructor": "3cc4817bcdb2445970e054ad",
-      "status": "active",
+      "status": "inactive",
       "_id": "e167c8d3322b37176747301c",
       "createdAt": "2026-11-19T18:35:16.922Z",
-      "updatedAt": "2026-11-19T18:35:16.923Z",
+      "updatedAt": "2026-11-25T11:52:57.574Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "aab4389c2f7f79a58c8f7b1b",
       "userId": "ab8cc5c7d1bbbf2ce5b3207a",
@@ -724,10 +758,10 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "b2b5e2f57be5eb2255c08768",
       "instructor": "f154cfa4f14a699ee8aa9a40",
-      "status": "active",
+      "status": "inactive",
       "_id": "85057c8270c8ee94777062f6",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.923Z",
+      "updatedAt": "2026-11-25T11:52:57.575Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "172c8f92cdc590a18ecc6abf",
       "userId": "7ea2aee81668d22de2ae9de9",
@@ -848,10 +882,10 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "8165889cc55530f6873e9cc8",
       "instructor": "1aecf8812526028e8e25187e",
-      "status": "active",
+      "status": "inactive",
       "_id": "693de64804cc7994d30b0b51",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.924Z",
+      "updatedAt": "2026-11-25T11:52:57.575Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "616e60fd690dae9e60fac2c3",
       "art": "Karate"
@@ -983,6 +1017,33 @@
       "currentPackage": "ec0b89be56054e5434bc8e57",
       "currentMembership": "28c97a30e2f14fe5a2c9f246",
       "userId": "a1372a0762e8cd0a63fa51ec"
+    },
+    {
+      "studentId": "SAM-2026-015",
+      "name": "riswan",
+      "art": "Karate",
+      "phone": "8492938472",
+      "email": "riswanpk@gmail.com",
+      "address": "",
+      "gender": "Male",
+      "dateOfBirth": null,
+      "joiningDate": "2026-11-25T00:00:00.000Z",
+      "photo": "",
+      "branch": "9eb1d211f7964f57182ac008",
+      "batch": "18e81681a18f7bee4c5f7eb0",
+      "instructor": "1aecf8812526028e8e25187e",
+      "status": "active",
+      "emergencyContact": {
+        "name": "",
+        "phone": "",
+        "relation": ""
+      },
+      "_id": "efd07d2edcfa6e16b1b5f9f5",
+      "createdAt": "2026-11-25T11:55:14.060Z",
+      "updatedAt": "2026-11-25T11:55:14.342Z",
+      "currentPackage": "e11052af8dfbc802dce09f3c",
+      "currentMembership": "ac52e416b33fd86acbdb5b52",
+      "userId": "c17d4d45002535aefa1f38a4"
     }
   ],
   "Attendance": [
@@ -2945,6 +3006,20 @@
       "_id": "29fb233dca0535309dcbae1b",
       "createdAt": "2026-11-19T18:35:16.929Z",
       "updatedAt": "2026-11-19T18:35:16.929Z"
+    },
+    {
+      "student": "562ce43e7469e7b1536a27ac",
+      "date": "2026-11-28",
+      "time": "06:30 PM",
+      "status": "Present",
+      "branch": "9eb1d211f7964f57182ac008",
+      "batch": "18e81681a18f7bee4c5f7eb0",
+      "membershipCycle": "5a04d03fb3fe4cbcd781c505",
+      "markedBy": "a24ce52d6c48812a5baa7531",
+      "remarks": "Testing live check-in",
+      "_id": "b005b3c31eed0c640df6ceca",
+      "createdAt": "2026-11-28T07:33:24.463Z",
+      "updatedAt": "2026-11-28T07:33:24.463Z"
     }
   ],
   "Payment": [
@@ -3225,6 +3300,24 @@
       "_id": "4c88c953e8a51fa1162ab07b",
       "createdAt": "2026-11-20T14:38:43.130Z",
       "updatedAt": "2026-11-20T14:38:43.130Z"
+    },
+    {
+      "receiptNumber": "REC-20261125-6428",
+      "student": "efd07d2edcfa6e16b1b5f9f5",
+      "membership": "ac52e416b33fd86acbdb5b52",
+      "amount": 580,
+      "paidAmount": 580,
+      "balance": 0,
+      "paymentMethod": "Cash",
+      "transactionReference": "",
+      "paymentDate": "2026-11-25T11:55:14.065Z",
+      "status": "completed",
+      "branch": "9eb1d211f7964f57182ac008",
+      "receivedBy": "a24ce52d6c48812a5baa7531",
+      "notes": "Initial registration package - Karate",
+      "_id": "63bb3d32d9c40b52b959c064",
+      "createdAt": "2026-11-25T11:55:14.065Z",
+      "updatedAt": "2026-11-25T11:55:14.065Z"
     }
   ],
   "Reminder": [
@@ -3311,6 +3404,174 @@
       "_id": "e391551e89ec03fc805040c1",
       "createdAt": "2026-11-20T14:36:23.060Z",
       "updatedAt": "2026-11-20T14:36:23.060Z"
+    },
+    {
+      "student": "e167c8d3322b37176747301c",
+      "membership": "aab4389c2f7f79a58c8f7b1b",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear Jin Kazama, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-11-22. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-25T11:52:57.581Z",
+      "_id": "fdf70dca8beb6989c8a522f8",
+      "createdAt": "2026-11-25T11:52:57.582Z",
+      "updatedAt": "2026-11-25T11:52:57.582Z"
+    },
+    {
+      "student": "85057c8270c8ee94777062f6",
+      "membership": "172c8f92cdc590a18ecc6abf",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear Chun-Li Zhang, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-11-24. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-25T11:52:57.583Z",
+      "_id": "09d06112d66728cd5ffcecda",
+      "createdAt": "2026-11-25T11:52:57.583Z",
+      "updatedAt": "2026-11-25T11:52:57.583Z"
+    },
+    {
+      "student": "83d5d163e9b82d068ce5facf",
+      "membership": "68e4ec5a88bccd4e115d511c",
+      "type": "3_days_before",
+      "channel": "in_app",
+      "message": "Dear Ken Masters, your membership at Samurai Martial Arts & Fitness Academy expires in 3 days on 2026-11-28. Renewal fee: AED 120. Please renew at the front desk or via online portal.",
+      "status": "sent",
+      "scheduledDate": "2026-11-25T11:52:57.583Z",
+      "_id": "e1c3e5e80d7df2f7d47986f3",
+      "createdAt": "2026-11-25T11:52:57.583Z",
+      "updatedAt": "2026-11-25T11:52:57.583Z"
+    },
+    {
+      "student": "93f8ddd80cebecd916b9b18d",
+      "membership": "fc34f7f55ac534b9687a72d1",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear Kazuya Mishima, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-11-16. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-25T11:52:57.583Z",
+      "_id": "8b551c8ab9dcfb59e7ccaf91",
+      "createdAt": "2026-11-25T11:52:57.584Z",
+      "updatedAt": "2026-11-25T11:52:57.584Z"
+    },
+    {
+      "student": "693de64804cc7994d30b0b51",
+      "membership": "616e60fd690dae9e60fac2c3",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear Sakura Kasugano, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-11-21. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-25T11:52:57.584Z",
+      "_id": "36c6c94d6f79b3eae8d8ef1b",
+      "createdAt": "2026-11-25T11:52:57.584Z",
+      "updatedAt": "2026-11-25T11:52:57.584Z"
+    },
+    {
+      "student": "684d3596bf7cbef3f6fad4c3",
+      "membership": "18f1a1d6e860eb03a3e5fb36",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear vindas, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-10-20. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-25T11:52:57.584Z",
+      "_id": "866a1672ecdac84f34a8adc9",
+      "createdAt": "2026-11-25T11:52:57.584Z",
+      "updatedAt": "2026-11-25T11:52:57.584Z"
+    },
+    {
+      "student": "684d3596bf7cbef3f6fad4c3",
+      "membership": "3a4b0df69afe04b59e778c7d",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear vindas, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-10-20. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-25T11:52:57.585Z",
+      "_id": "11ba40f80c53582e448f2a01",
+      "createdAt": "2026-11-25T11:52:57.585Z",
+      "updatedAt": "2026-11-25T11:52:57.585Z"
+    },
+    {
+      "student": "e167c8d3322b37176747301c",
+      "membership": "aab4389c2f7f79a58c8f7b1b",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear Jin Kazama, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-11-22. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-28T07:31:56.513Z",
+      "_id": "1c5c2a6fea96635eb2e7f077",
+      "createdAt": "2026-11-28T07:31:56.513Z",
+      "updatedAt": "2026-11-28T07:31:56.513Z"
+    },
+    {
+      "student": "85057c8270c8ee94777062f6",
+      "membership": "172c8f92cdc590a18ecc6abf",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear Chun-Li Zhang, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-11-24. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-28T07:31:56.514Z",
+      "_id": "45ca2ac2744ca7269fb220aa",
+      "createdAt": "2026-11-28T07:31:56.514Z",
+      "updatedAt": "2026-11-28T07:31:56.514Z"
+    },
+    {
+      "student": "83d5d163e9b82d068ce5facf",
+      "membership": "68e4ec5a88bccd4e115d511c",
+      "type": "1_day_before",
+      "channel": "in_app",
+      "message": "URGENT: Dear Ken Masters, your membership at Samurai Martial Arts & Fitness Academy expires TOMORROW (2026-11-28). Please submit renewal (AED 120) to prevent interruption in class access.",
+      "status": "sent",
+      "scheduledDate": "2026-11-28T07:31:56.515Z",
+      "_id": "e26c02545e300fbe4c02d166",
+      "createdAt": "2026-11-28T07:31:56.515Z",
+      "updatedAt": "2026-11-28T07:31:56.515Z"
+    },
+    {
+      "student": "93f8ddd80cebecd916b9b18d",
+      "membership": "fc34f7f55ac534b9687a72d1",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear Kazuya Mishima, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-11-16. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-28T07:31:56.515Z",
+      "_id": "d69619345a26760e9415bdc3",
+      "createdAt": "2026-11-28T07:31:56.515Z",
+      "updatedAt": "2026-11-28T07:31:56.515Z"
+    },
+    {
+      "student": "693de64804cc7994d30b0b51",
+      "membership": "616e60fd690dae9e60fac2c3",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear Sakura Kasugano, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-11-21. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-28T07:31:56.516Z",
+      "_id": "3df8c0353b81538ebf65ae74",
+      "createdAt": "2026-11-28T07:31:56.516Z",
+      "updatedAt": "2026-11-28T07:31:56.516Z"
+    },
+    {
+      "student": "684d3596bf7cbef3f6fad4c3",
+      "membership": "18f1a1d6e860eb03a3e5fb36",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear vindas, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-10-20. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-28T07:31:56.516Z",
+      "_id": "601842b57b88cc79be24c352",
+      "createdAt": "2026-11-28T07:31:56.516Z",
+      "updatedAt": "2026-11-28T07:31:56.516Z"
+    },
+    {
+      "student": "684d3596bf7cbef3f6fad4c3",
+      "membership": "3a4b0df69afe04b59e778c7d",
+      "type": "expired",
+      "channel": "in_app",
+      "message": "Dear vindas, your membership at Samurai Martial Arts & Fitness Academy expired on 2026-10-20. Please contact the reception desk or pay online to reactivate your training.",
+      "status": "sent",
+      "scheduledDate": "2026-11-28T07:31:56.516Z",
+      "_id": "504932efe297ab7eccbbe2d2",
+      "createdAt": "2026-11-28T07:31:56.516Z",
+      "updatedAt": "2026-11-28T07:31:56.516Z"
     }
   ],
   "AuditLog": [
@@ -3479,6 +3740,48 @@
       "_id": "3c75b00c6c40951e3bb874ea",
       "createdAt": "2026-11-20T14:38:43.481Z",
       "updatedAt": "2026-11-20T14:38:43.481Z"
+    },
+    {
+      "action": "CREATE_MEMBERSHIP",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "ac52e416b33fd86acbdb5b52",
+      "targetType": "StudentMembership",
+      "details": {
+        "studentId": "efd07d2edcfa6e16b1b5f9f5",
+        "packageName": "6 Months Half-Year Elite",
+        "amount": 580,
+        "paid": 580,
+        "expiryDate": "2027-05-25T06:59:59.999Z"
+      },
+      "_id": "a9d32839c0a8ed8a14cd9891",
+      "createdAt": "2026-11-25T11:55:14.066Z",
+      "updatedAt": "2026-11-25T11:55:14.066Z"
+    },
+    {
+      "action": "REGISTER_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "efd07d2edcfa6e16b1b5f9f5",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-015",
+        "name": "riswan",
+        "packageId": "e11052af8dfbc802dce09f3c"
+      },
+      "_id": "182cc227e1670728f716f88e",
+      "createdAt": "2026-11-25T11:55:14.342Z",
+      "updatedAt": "2026-11-25T11:55:14.342Z"
+    },
+    {
+      "action": "MARK_ATTENDANCE",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetType": "Attendance",
+      "details": {
+        "date": "2026-11-28",
+        "count": 1
+      },
+      "_id": "92640357d9897e8bd338ea64",
+      "createdAt": "2026-11-28T07:33:24.464Z",
+      "updatedAt": "2026-11-28T07:33:24.464Z"
     }
   ],
   "Settings": [

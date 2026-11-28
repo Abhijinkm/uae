@@ -93,6 +93,8 @@ async function recordPayment(req, res) {
   }
 }
 
+const isClean = (v) => v !== undefined && v !== null && v !== 'undefined' && v !== 'null' && v !== 'all' && String(v).trim() !== '';
+
 // @desc    Get payments with search, date range & branch filters
 // @route   GET /api/payments
 // @access  Private
@@ -101,13 +103,13 @@ async function getPayments(req, res) {
     const { startDate, endDate, branch, paymentMethod, search } = req.query;
     const filter = {};
 
-    if (branch) filter.branch = branch;
-    if (paymentMethod) filter.paymentMethod = paymentMethod;
+    if (isClean(branch)) filter.branch = branch;
+    if (isClean(paymentMethod)) filter.paymentMethod = paymentMethod;
 
-    if (startDate || endDate) {
+    if (isClean(startDate) || isClean(endDate)) {
       filter.paymentDate = {};
-      if (startDate) filter.paymentDate.$gte = new Date(startDate);
-      if (endDate) {
+      if (isClean(startDate)) filter.paymentDate.$gte = new Date(startDate);
+      if (isClean(endDate)) {
         const endD = new Date(endDate);
         endD.setHours(23, 59, 59, 999);
         filter.paymentDate.$lte = endD;

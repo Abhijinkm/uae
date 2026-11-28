@@ -2,20 +2,29 @@ const { Attendance, Student, StudentMembership, Batch, Branch, AuditLog } = requ
 const { recalculateAttendanceForMembership } = require('../services/membershipService');
 const { formatDate } = require('../utils/dateUtils');
 
+const isClean = (v) => v !== undefined && v !== null && v !== 'undefined' && v !== 'null' && v !== 'all' && String(v).trim() !== '';
+
 // @desc    Get attendance sheet for a specific date and filters
 // @route   GET /api/attendance
 // @access  Private
 async function getDailyAttendance(req, res) {
   try {
-    const { date, branch, batch, search } = req.query;
-    const targetDate = date ? formatDate(new Date(date)) : formatDate(new Date());
+    const { date, branch, batch, search, status } = req.query;
+    const targetDate = isClean(date) ? formatDate(new Date(date)) : formatDate(new Date());
 
-    // 1. Find all active students matching branch/batch/search
-    const studentFilter = { status: 'active' };
-    if (branch) studentFilter.branch = branch;
-    if (batch) studentFilter.batch = batch;
+    // 1. Find all students matching branch/batch/search/status
+    const studentFilter = {};
+    if (isClean(status)) {
+      studentFilter.status = status;
+    } else {
+      // Show all active and enrolled students (exclude only archived)
+      studentFilter.status = { $ne: 'archived' };
+    }
 
-    if (search && search.trim()) {
+    if (isClean(branch)) studentFilter.branch = branch;
+    if (isClean(batch)) studentFilter.batch = batch;
+
+    if (isClean(search)) {
       const q = search.trim();
       studentFilter.$or = [
         { name: { $regex: q, $options: 'i' } },
@@ -47,6 +56,7 @@ async function getDailyAttendance(req, res) {
         studentCode: st.studentId,
         name: st.name,
         photo: st.photo,
+        studentStatus: st.status || 'active',
         branch: st.branch,
         batch: st.batch,
         packageName: membership ? membership.packageName : (st.currentPackage ? st.currentPackage.name : 'None'),
