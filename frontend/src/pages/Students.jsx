@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   UserPlus,
   Search,
@@ -31,13 +31,21 @@ import { useAuth } from '../context/AuthContext';
 const STANDARD_ARTS = ['Karate', 'Kung Fu', 'Kickboxing', 'Brazilian Jiu-Jitsu (BJJ)', 'Muay Thai', 'Taekwondo', 'Judo', 'Boxing', 'MMA'];
 
 export default function Students() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedBranch, setSelectedBranch] = useState('');
   const [selectedBatch, setSelectedBatch] = useState('');
-  const [selectedStatus, setSelectedStatus] = useState('');
+  const [selectedStatus, setSelectedStatus] = useState(searchParams.get('status') || '');
   const [selectedArt, setSelectedArt] = useState('');
+
+  useEffect(() => {
+    const s = searchParams.get('status');
+    if (s !== null) {
+      setSelectedStatus(s);
+    }
+  }, [searchParams]);
 
   // Auxiliary data for dropdowns
   const [branches, setBranches] = useState([]);
@@ -466,12 +474,29 @@ export default function Students() {
             {/* Status Filter */}
             <select
               value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSelectedStatus(val);
+                if (val) {
+                  setSearchParams(prev => {
+                    const next = new URLSearchParams(prev);
+                    next.set('status', val);
+                    return next;
+                  });
+                } else {
+                  setSearchParams(prev => {
+                    const next = new URLSearchParams(prev);
+                    next.delete('status');
+                    return next;
+                  });
+                }
+              }}
               className="px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-gray-900 dark:text-gray-100 text-xs font-medium focus:outline-none"
             >
               <option value="">All Status</option>
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
+              <option value="non-active">Non-Active (Expired)</option>
             </select>
 
             <button

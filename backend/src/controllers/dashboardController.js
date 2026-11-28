@@ -14,6 +14,17 @@ async function getDashboardStats(req, res) {
     const activeStudents = await Student.countDocuments({ status: 'active' });
     const inactiveStudents = await Student.countDocuments({ status: { $in: ['inactive', 'suspended'] } });
 
+    // Non-active students: either marked inactive/suspended OR their current membership is expired / no membership
+    const expiredMemDocs = await StudentMembership.find({ status: 'expired' });
+    const expiredStudentIds = new Set(expiredMemDocs.map(m => String(m.student)).filter(Boolean));
+    const allStudentsList = await Student.find();
+    let nonActiveCount = 0;
+    for (const st of allStudentsList) {
+      if (st.status === 'inactive' || st.status === 'suspended' || expiredStudentIds.has(String(st._id))) {
+        nonActiveCount++;
+      }
+    }
+
     // 2. Today's Attendance
     const todayAttendances = await Attendance.find({ date: todayStr }).populate('student', 'name studentId phone photo');
     const todayPresent = todayAttendances.filter(a => a.status === 'Present').length;
@@ -108,6 +119,7 @@ async function getDashboardStats(req, res) {
         totalStudents,
         activeStudents,
         inactiveStudents,
+        nonActiveStudents: nonActiveCount,
         todayAttendance: {
           present: todayPresent,
           absent: todayAbsent,

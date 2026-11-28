@@ -179,19 +179,6 @@
       "_id": "c17d4d45002535aefa1f38a4",
       "createdAt": "2026-11-25T11:55:14.342Z",
       "updatedAt": "2026-11-25T11:55:14.342Z"
-    },
-    {
-      "name": "Custom Test Warrior",
-      "email": "warrior@test.com",
-      "password": "$2a$10$rhMuuV5ruEEMZJ7fdO0EPuqyzoYlB29sb6q4pL1pUChsNnKW.4Ogq",
-      "role": "student",
-      "studentId": "b941f93a6efac1704cb0fffb",
-      "phone": "0507106202",
-      "branch": null,
-      "isActive": true,
-      "_id": "42fd71eb20aeefba1066d812",
-      "createdAt": "2026-11-28T14:40:53.546Z",
-      "updatedAt": "2026-11-28T14:40:53.546Z"
     }
   ],
   "Branch": [
@@ -737,6 +724,27 @@
       "updatedAt": "2026-11-28T07:42:05.510Z"
     },
     {
+      "student": "7d807b045962d2818225d4b2",
+      "package": null,
+      "packageName": "10-Session Kickboxing Card",
+      "packageAmount": 350,
+      "startDate": "2026-11-28T00:00:00.000Z",
+      "expiryDate": "2027-01-28T07:59:59.999Z",
+      "nextRenewalDate": "2027-01-28T07:59:59.999Z",
+      "classLimit": 10,
+      "attendedClasses": 0,
+      "remainingClasses": 10,
+      "status": "active",
+      "paymentStatus": "paid",
+      "totalPaid": 350,
+      "balanceDue": 0,
+      "cycleNumber": 1,
+      "notes": "Initial registration package - Karate",
+      "_id": "52e3d9e1e6e3719dea7cf124",
+      "createdAt": "2026-11-28T14:38:42.572Z",
+      "updatedAt": "2026-11-28T14:38:42.572Z"
+    },
+    {
       "student": "b941f93a6efac1704cb0fffb",
       "package": null,
       "packageName": "10-Session Kickboxing Card",
@@ -1126,33 +1134,6 @@
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "a517dc4a0834a7f1ee0abaff",
       "userId": "e7a2ec37827c1a693cd57f05"
-    },
-    {
-      "studentId": "SAM-2026-018",
-      "name": "Custom Test Warrior",
-      "art": "Karate",
-      "phone": "0507106202",
-      "email": "warrior@test.com",
-      "address": "",
-      "gender": "Male",
-      "dateOfBirth": null,
-      "joiningDate": "2026-11-28T00:00:00.000Z",
-      "photo": "data:image/jpeg;base64,samplephoto",
-      "branch": "9eb1d211f7964f57182ac008",
-      "batch": "18e81681a18f7bee4c5f7eb0",
-      "instructor": "1aecf8812526028e8e25187e",
-      "status": "active",
-      "emergencyContact": {
-        "name": "",
-        "phone": "",
-        "relation": ""
-      },
-      "_id": "b941f93a6efac1704cb0fffb",
-      "createdAt": "2026-11-28T14:40:53.352Z",
-      "updatedAt": "2026-11-28T14:40:53.547Z",
-      "currentPackage": null,
-      "currentMembership": "c37820fdcae87d00d708e4d1",
-      "userId": "42fd71eb20aeefba1066d812"
     }
   ],
   "Attendance": [
@@ -3447,6 +3428,24 @@
       "updatedAt": "2026-11-28T07:42:05.510Z"
     },
     {
+      "receiptNumber": "REC-20261128-3204",
+      "student": "7d807b045962d2818225d4b2",
+      "membership": "52e3d9e1e6e3719dea7cf124",
+      "amount": 350,
+      "paidAmount": 350,
+      "balance": 0,
+      "paymentMethod": "Cash",
+      "transactionReference": "",
+      "paymentDate": "2026-11-28T14:38:42.573Z",
+      "status": "completed",
+      "branch": "9eb1d211f7964f57182ac008",
+      "receivedBy": "a24ce52d6c48812a5baa7531",
+      "notes": "Initial registration package - Karate",
+      "_id": "3a521d0366a56fe60e9ad5b3",
+      "createdAt": "2026-11-28T14:38:42.573Z",
+      "updatedAt": "2026-11-28T14:38:42.573Z"
+    },
+    {
       "receiptNumber": "REC-20261128-1268",
       "student": "b941f93a6efac1704cb0fffb",
       "membership": "c37820fdcae87d00d708e4d1",
@@ -4011,6 +4010,32 @@
       "_id": "650a1bae24a7642ccbe4f72d",
       "createdAt": "2026-11-28T14:40:53.547Z",
       "updatedAt": "2026-11-28T14:40:53.547Z"
+    },
+    {
+      "action": "DELETE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "7d807b045962d2818225d4b2",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-017",
+        "name": "Custom Test Warrior"
+      },
+      "_id": "0642c2ab39814efdd5d928ae",
+      "createdAt": "2026-11-28T15:34:20.732Z",
+      "updatedAt": "2026-11-28T15:34:20.733Z"
+    },
+    {
+      "action": "DELETE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "b941f93a6efac1704cb0fffb",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-018",
+        "name": "Custom Test Warrior"
+      },
+      "_id": "f2d28cdc6bcb5fe0e3a5bfc8",
+      "createdAt": "2026-11-28T15:34:25.794Z",
+      "updatedAt": "2026-11-28T15:34:25.794Z"
     }
   ],
   "Settings": [

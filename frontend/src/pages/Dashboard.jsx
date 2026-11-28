@@ -111,6 +111,101 @@ export default function Dashboard() {
         </div>
       </div>
 
+      {/* Student Status Breakdown: Small Boxes (Active, Inactive, Non-Active) */}
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between px-1">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            <Users className="w-3.5 h-3.5 text-samurai-600" />
+            <span>Student Membership Status</span>
+          </div>
+          <Link
+            to="/students"
+            className="text-[11px] font-bold text-samurai-600 dark:text-samurai-400 hover:underline flex items-center gap-1"
+          >
+            All Students
+            <ArrowUpRight className="w-3 h-3" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {/* Total Students Small Box */}
+          <Link
+            to="/students"
+            className="p-3.5 rounded-2xl bg-white dark:bg-dojo-850 border border-gray-200 dark:border-gray-800 hover:border-blue-400/50 hover:shadow-md transition-all group block"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-blue-500 transition-colors">
+                Total Enrolled
+              </span>
+              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+            </div>
+            <div className="flex items-baseline justify-between mt-1">
+              <p className="text-2xl font-black text-gray-900 dark:text-white">
+                {stats.totalStudents || 0}
+              </p>
+              <span className="text-[11px] text-gray-400 font-medium">All Profiles</span>
+            </div>
+          </Link>
+
+          {/* Active Small Box */}
+          <Link
+            to="/students?status=active"
+            className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/15 hover:border-emerald-500/40 hover:shadow-md transition-all group block"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-wider">
+                Active
+              </span>
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            </div>
+            <div className="flex items-baseline justify-between mt-1">
+              <p className="text-2xl font-black">
+                {stats.activeStudents || 0}
+              </p>
+              <span className="text-[11px] opacity-80 font-medium">Valid Plan</span>
+            </div>
+          </Link>
+
+          {/* Inactive Small Box */}
+          <Link
+            to="/students?status=inactive"
+            className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 hover:bg-amber-500/15 hover:border-amber-500/40 hover:shadow-md transition-all group block"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-wider">
+                Inactive
+              </span>
+              <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+            </div>
+            <div className="flex items-baseline justify-between mt-1">
+              <p className="text-2xl font-black">
+                {stats.inactiveStudents || 0}
+              </p>
+              <span className="text-[11px] opacity-80 font-medium">Paused / On Leave</span>
+            </div>
+          </Link>
+
+          {/* Non-Active Small Box */}
+          <Link
+            to="/students?status=non-active"
+            className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 hover:bg-rose-500/15 hover:border-rose-500/40 hover:shadow-md transition-all group block"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-wider">
+                Non-Active
+              </span>
+              <span className="w-2 h-2 rounded-full bg-rose-500"></span>
+            </div>
+            <div className="flex items-baseline justify-between mt-1">
+              <p className="text-2xl font-black">
+                {stats.nonActiveStudents !== undefined ? stats.nonActiveStudents : (stats.expiredMemberships || 0)}
+              </p>
+              <span className="text-[11px] opacity-80 font-medium">Expired / Lapsed</span>
+            </div>
+          </Link>
+        </div>
+      </div>
+
       {/* KPI Stat Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
@@ -118,7 +213,7 @@ export default function Dashboard() {
           value={stats.totalStudents || 0}
           icon={Users}
           color="blue"
-          subtitle={`${stats.activeStudents || 0} Active • ${stats.inactiveStudents || 0} Inactive`}
+          subtitle={`${stats.activeStudents || 0} Active • ${stats.inactiveStudents || 0} Inactive • ${stats.nonActiveStudents || stats.expiredMemberships || 0} Non-Active`}
         />
 
         <StatCard

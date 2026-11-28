@@ -9,6 +9,12 @@ export default function StatusBadge({ status, size = 'md' }) {
   if (s === 'active') {
     styles = 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
     label = 'Active';
+  } else if (s === 'inactive' || s === 'suspended') {
+    styles = 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20';
+    label = s === 'suspended' ? 'Suspended' : 'Inactive';
+  } else if (s === 'non-active' || s === 'non_active') {
+    styles = 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+    label = 'Non-Active';
   } else if (s === 'expiring_soon') {
     styles = 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 animate-pulse';
     label = 'Expiring Soon';

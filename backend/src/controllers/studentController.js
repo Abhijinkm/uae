@@ -29,24 +29,44 @@ const isClean = (v) => v !== undefined && v !== null && v !== 'undefined' && v !
 async function getStudents(req, res) {
   try {
     const { search, branch, batch, status, packageId, art } = req.query;
-    const filter = {};
+    const conditions = [];
 
-    if (isClean(branch)) filter.branch = branch;
-    if (isClean(batch)) filter.batch = batch;
-    if (isClean(status)) filter.status = status;
-    if (isClean(packageId)) filter.currentPackage = packageId;
-    if (isClean(art)) filter.art = art;
+    if (isClean(branch)) conditions.push({ branch });
+    if (isClean(batch)) conditions.push({ batch });
+    if (isClean(packageId)) conditions.push({ currentPackage: packageId });
+    if (isClean(art)) conditions.push({ art });
+
+    if (isClean(status)) {
+      if (status === 'non-active' || status === 'non_active') {
+        const expiredMemDocs = await StudentMembership.find({ status: 'expired' });
+        const expiredStudentIds = expiredMemDocs.map(m => m.student).filter(Boolean);
+        conditions.push({
+          $or: [
+            { status: { $in: ['inactive', 'suspended'] } },
+            { _id: { $in: expiredStudentIds } }
+          ]
+        });
+      } else if (status === 'inactive') {
+        conditions.push({ status: { $in: ['inactive', 'suspended'] } });
+      } else {
+        conditions.push({ status });
+      }
+    }
 
     if (isClean(search)) {
       const q = search.trim();
-      filter.$or = [
-        { name: { $regex: q, $options: 'i' } },
-        { studentId: { $regex: q, $options: 'i' } },
-        { phone: { $regex: q, $options: 'i' } },
-        { email: { $regex: q, $options: 'i' } },
-        { art: { $regex: q, $options: 'i' } }
-      ];
+      conditions.push({
+        $or: [
+          { name: { $regex: q, $options: 'i' } },
+          { studentId: { $regex: q, $options: 'i' } },
+          { phone: { $regex: q, $options: 'i' } },
+          { email: { $regex: q, $options: 'i' } },
+          { art: { $regex: q, $options: 'i' } }
+        ]
+      });
     }
+
+    const filter = conditions.length > 0 ? { $and: conditions } : {};
 
     const students = await Student.find(filter)
       .populate('branch', 'name code')
