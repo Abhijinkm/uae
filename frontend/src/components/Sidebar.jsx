@@ -52,18 +52,16 @@ export default function Sidebar({ isOpen, onClose }) {
         }`}
       >
         {/* Logo / Brand Header */}
-        <div className="h-16 flex items-center px-6 border-b border-gray-100 dark:border-gray-800 gap-3">
-          <div className="w-10 h-10 rounded-xl bg-samurai-600 flex items-center justify-center text-white shadow-lg shadow-samurai-600/30">
-            <span className="text-xl">🥋</span>
-          </div>
-          <div>
-            <h2 className="text-lg font-black tracking-wider uppercase font-cinzel text-gray-900 dark:text-white leading-tight">
-              Samurai
-            </h2>
-            <p className="text-[10px] tracking-widest text-samurai-600 dark:text-samurai-400 font-bold uppercase">
-              Attendance & Fees
-            </p>
-          </div>
+        <div className="h-20 flex items-center px-4 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-black/30">
+          <NavLink to="/" className="flex items-center justify-center w-full">
+            <div className="bg-black px-3 py-2 rounded-xl flex items-center justify-center w-full shadow-sm">
+              <img
+                src="/samurai-logo-transparent.png"
+                alt="Samurai Martial Arts Academy"
+                className="h-9 w-auto object-contain max-w-[190px]"
+              />
+            </div>
+          </NavLink>
         </div>
 
         {/* Navigation Items */}

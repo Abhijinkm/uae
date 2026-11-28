@@ -179,6 +179,19 @@
       "_id": "c17d4d45002535aefa1f38a4",
       "createdAt": "2026-11-25T11:55:14.342Z",
       "updatedAt": "2026-11-25T11:55:14.342Z"
+    },
+    {
+      "name": "Custom Test Warrior",
+      "email": "warrior@test.com",
+      "password": "$2a$10$rhMuuV5ruEEMZJ7fdO0EPuqyzoYlB29sb6q4pL1pUChsNnKW.4Ogq",
+      "role": "student",
+      "studentId": "b941f93a6efac1704cb0fffb",
+      "phone": "0507106202",
+      "branch": null,
+      "isActive": true,
+      "_id": "42fd71eb20aeefba1066d812",
+      "createdAt": "2026-11-28T14:40:53.546Z",
+      "updatedAt": "2026-11-28T14:40:53.546Z"
     }
   ],
   "Branch": [
@@ -413,7 +426,7 @@
       "cycleNumber": 1,
       "_id": "172c8f92cdc590a18ecc6abf",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-25T11:52:57.575Z"
+      "updatedAt": "2026-11-28T07:47:45.344Z"
     },
     {
       "student": "83d5d163e9b82d068ce5facf",
@@ -701,6 +714,48 @@
       "_id": "ac52e416b33fd86acbdb5b52",
       "createdAt": "2026-11-25T11:55:14.064Z",
       "updatedAt": "2026-11-25T11:55:14.064Z"
+    },
+    {
+      "student": "205ad174fd686bd8e6acadcd",
+      "package": "25555cb63027d6ee8f7e3986",
+      "packageName": "1 Month Standard",
+      "packageAmount": 120,
+      "startDate": "2026-11-28T00:00:00.000Z",
+      "expiryDate": "2026-12-28T07:59:59.999Z",
+      "nextRenewalDate": "2026-12-28T07:59:59.999Z",
+      "classLimit": null,
+      "attendedClasses": 0,
+      "remainingClasses": null,
+      "status": "active",
+      "paymentStatus": "paid",
+      "totalPaid": 120,
+      "balanceDue": 0,
+      "cycleNumber": 1,
+      "notes": "Initial registration package - Kung Fu",
+      "_id": "a517dc4a0834a7f1ee0abaff",
+      "createdAt": "2026-11-28T07:42:05.509Z",
+      "updatedAt": "2026-11-28T07:42:05.510Z"
+    },
+    {
+      "student": "b941f93a6efac1704cb0fffb",
+      "package": null,
+      "packageName": "10-Session Kickboxing Card",
+      "packageAmount": 350,
+      "startDate": "2026-11-28T00:00:00.000Z",
+      "expiryDate": "2027-01-28T07:59:59.999Z",
+      "nextRenewalDate": "2027-01-28T07:59:59.999Z",
+      "classLimit": 10,
+      "attendedClasses": 0,
+      "remainingClasses": 10,
+      "status": "active",
+      "paymentStatus": "paid",
+      "totalPaid": 350,
+      "balanceDue": 0,
+      "cycleNumber": 1,
+      "notes": "Initial registration package - Karate",
+      "_id": "c37820fdcae87d00d708e4d1",
+      "createdAt": "2026-11-28T14:40:53.354Z",
+      "updatedAt": "2026-11-28T14:40:53.354Z"
     }
   ],
   "Student": [
@@ -761,7 +816,7 @@
       "status": "inactive",
       "_id": "85057c8270c8ee94777062f6",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-25T11:52:57.575Z",
+      "updatedAt": "2026-11-28T07:47:45.345Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "172c8f92cdc590a18ecc6abf",
       "userId": "7ea2aee81668d22de2ae9de9",
@@ -1044,6 +1099,60 @@
       "currentPackage": "e11052af8dfbc802dce09f3c",
       "currentMembership": "ac52e416b33fd86acbdb5b52",
       "userId": "c17d4d45002535aefa1f38a4"
+    },
+    {
+      "studentId": "SAM-2026-016",
+      "name": "abhijin km",
+      "art": "Kung Fu",
+      "phone": "+919567964340",
+      "email": "abhijinkm35@gmail.com",
+      "address": "",
+      "gender": "Male",
+      "dateOfBirth": null,
+      "joiningDate": "2026-11-28T00:00:00.000Z",
+      "photo": "",
+      "branch": "9eb1d211f7964f57182ac008",
+      "batch": "18e81681a18f7bee4c5f7eb0",
+      "instructor": "1aecf8812526028e8e25187e",
+      "status": "active",
+      "emergencyContact": {
+        "name": "",
+        "phone": "",
+        "relation": ""
+      },
+      "_id": "205ad174fd686bd8e6acadcd",
+      "createdAt": "2026-11-28T07:42:05.507Z",
+      "updatedAt": "2026-11-28T07:42:05.888Z",
+      "currentPackage": "25555cb63027d6ee8f7e3986",
+      "currentMembership": "a517dc4a0834a7f1ee0abaff",
+      "userId": "e7a2ec37827c1a693cd57f05"
+    },
+    {
+      "studentId": "SAM-2026-018",
+      "name": "Custom Test Warrior",
+      "art": "Karate",
+      "phone": "0507106202",
+      "email": "warrior@test.com",
+      "address": "",
+      "gender": "Male",
+      "dateOfBirth": null,
+      "joiningDate": "2026-11-28T00:00:00.000Z",
+      "photo": "data:image/jpeg;base64,samplephoto",
+      "branch": "9eb1d211f7964f57182ac008",
+      "batch": "18e81681a18f7bee4c5f7eb0",
+      "instructor": "1aecf8812526028e8e25187e",
+      "status": "active",
+      "emergencyContact": {
+        "name": "",
+        "phone": "",
+        "relation": ""
+      },
+      "_id": "b941f93a6efac1704cb0fffb",
+      "createdAt": "2026-11-28T14:40:53.352Z",
+      "updatedAt": "2026-11-28T14:40:53.547Z",
+      "currentPackage": null,
+      "currentMembership": "c37820fdcae87d00d708e4d1",
+      "userId": "42fd71eb20aeefba1066d812"
     }
   ],
   "Attendance": [
@@ -3318,6 +3427,42 @@
       "_id": "63bb3d32d9c40b52b959c064",
       "createdAt": "2026-11-25T11:55:14.065Z",
       "updatedAt": "2026-11-25T11:55:14.065Z"
+    },
+    {
+      "receiptNumber": "REC-20261128-2389",
+      "student": "205ad174fd686bd8e6acadcd",
+      "membership": "a517dc4a0834a7f1ee0abaff",
+      "amount": 120,
+      "paidAmount": 120,
+      "balance": 0,
+      "paymentMethod": "Cash",
+      "transactionReference": "",
+      "paymentDate": "2026-11-28T07:42:05.510Z",
+      "status": "completed",
+      "branch": "9eb1d211f7964f57182ac008",
+      "receivedBy": "a24ce52d6c48812a5baa7531",
+      "notes": "Initial registration package - Kung Fu",
+      "_id": "c54d093324874d5ba181fb37",
+      "createdAt": "2026-11-28T07:42:05.510Z",
+      "updatedAt": "2026-11-28T07:42:05.510Z"
+    },
+    {
+      "receiptNumber": "REC-20261128-1268",
+      "student": "b941f93a6efac1704cb0fffb",
+      "membership": "c37820fdcae87d00d708e4d1",
+      "amount": 350,
+      "paidAmount": 350,
+      "balance": 0,
+      "paymentMethod": "Cash",
+      "transactionReference": "",
+      "paymentDate": "2026-11-28T14:40:53.354Z",
+      "status": "completed",
+      "branch": "9eb1d211f7964f57182ac008",
+      "receivedBy": "a24ce52d6c48812a5baa7531",
+      "notes": "Initial registration package - Karate",
+      "_id": "fd35fbf8ef7cd9d2975ec16b",
+      "createdAt": "2026-11-28T14:40:53.354Z",
+      "updatedAt": "2026-11-28T14:40:53.355Z"
     }
   ],
   "Reminder": [
@@ -3572,6 +3717,30 @@
       "_id": "504932efe297ab7eccbbe2d2",
       "createdAt": "2026-11-28T07:31:56.516Z",
       "updatedAt": "2026-11-28T07:31:56.516Z"
+    },
+    {
+      "student": "83d5d163e9b82d068ce5facf",
+      "membership": "68e4ec5a88bccd4e115d511c",
+      "type": "on_expiry",
+      "channel": "in_app",
+      "message": "Dear Ken Masters, your 1 Month Standard membership at Samurai Martial Arts & Fitness Academy expires TODAY (2026-11-28). Renewal fee: AED 120. Renew today!",
+      "status": "sent",
+      "scheduledDate": "2026-11-28T08:05:00.471Z",
+      "_id": "75303b21b0c5f6eefdd8a95c",
+      "createdAt": "2026-11-28T08:05:00.472Z",
+      "updatedAt": "2026-11-28T08:05:00.472Z"
+    },
+    {
+      "student": "67912969711c2c5a9ac36991",
+      "membership": "cec04a674b00d24e2cf9ef37",
+      "type": "classes_exhausted",
+      "channel": "in_app",
+      "message": "URGENT: Dear Cammy White, all 10-Class Flex Pass class sessions have been completed. Please renew your membership fee (AED 150) to attend your next class!",
+      "status": "sent",
+      "scheduledDate": "2026-11-28T14:37:21.796Z",
+      "_id": "244312e912b5b44e67b85cf8",
+      "createdAt": "2026-11-28T14:37:21.797Z",
+      "updatedAt": "2026-11-28T14:37:21.797Z"
     }
   ],
   "AuditLog": [
@@ -3782,6 +3951,66 @@
       "_id": "92640357d9897e8bd338ea64",
       "createdAt": "2026-11-28T07:33:24.464Z",
       "updatedAt": "2026-11-28T07:33:24.464Z"
+    },
+    {
+      "action": "CREATE_MEMBERSHIP",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "a517dc4a0834a7f1ee0abaff",
+      "targetType": "StudentMembership",
+      "details": {
+        "studentId": "205ad174fd686bd8e6acadcd",
+        "packageName": "1 Month Standard",
+        "amount": 120,
+        "paid": 120,
+        "expiryDate": "2026-12-28T07:59:59.999Z"
+      },
+      "_id": "64a1b69c24965c32f75a6088",
+      "createdAt": "2026-11-28T07:42:05.512Z",
+      "updatedAt": "2026-11-28T07:42:05.512Z"
+    },
+    {
+      "action": "REGISTER_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "205ad174fd686bd8e6acadcd",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-016",
+        "name": "abhijin km",
+        "packageId": "25555cb63027d6ee8f7e3986"
+      },
+      "_id": "72a5cd3fbda56163eb88ecfe",
+      "createdAt": "2026-11-28T07:42:05.888Z",
+      "updatedAt": "2026-11-28T07:42:05.888Z"
+    },
+    {
+      "action": "CREATE_MEMBERSHIP",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "c37820fdcae87d00d708e4d1",
+      "targetType": "StudentMembership",
+      "details": {
+        "studentId": "b941f93a6efac1704cb0fffb",
+        "packageName": "10-Session Kickboxing Card",
+        "amount": 350,
+        "paid": 350,
+        "expiryDate": "2027-01-28T07:59:59.999Z"
+      },
+      "_id": "2e37ab7bfa7893033fe05bd1",
+      "createdAt": "2026-11-28T14:40:53.356Z",
+      "updatedAt": "2026-11-28T14:40:53.356Z"
+    },
+    {
+      "action": "REGISTER_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "b941f93a6efac1704cb0fffb",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-018",
+        "name": "Custom Test Warrior",
+        "packageId": "custom"
+      },
+      "_id": "650a1bae24a7642ccbe4f72d",
+      "createdAt": "2026-11-28T14:40:53.547Z",
+      "updatedAt": "2026-11-28T14:40:53.547Z"
     }
   ],
   "Settings": [

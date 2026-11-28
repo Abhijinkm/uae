@@ -81,6 +81,20 @@ async function processDailyReminders() {
       template = templates.expired;
     }
 
+    // Class count based reminder triggers ("count pole fee reminder")
+    if (mem.classLimit !== null && mem.classLimit !== undefined && mem.remainingClasses !== null && mem.remainingClasses !== undefined) {
+      if (mem.remainingClasses === 0) {
+        reminderType = 'classes_exhausted';
+        template = 'URGENT: Dear {student_name}, all {package_name} class sessions have been completed. Please renew your membership fee ({amount_due}) to attend your next class!';
+      } else if (mem.remainingClasses === 1) {
+        reminderType = '1_class_remaining';
+        template = 'Notice: Dear {student_name}, you have only 1 class remaining in your {package_name}. Please plan your fee renewal ({amount_due}) soon!';
+      } else if (mem.remainingClasses === 2) {
+        reminderType = '2_classes_remaining';
+        template = 'Reminder: Dear {student_name}, you have 2 class sessions remaining in your {package_name}. Fee renewal: {amount_due}.';
+      }
+    }
+
     if (!reminderType || !template) continue;
 
     // Check if reminder for this type was already generated today for this student
@@ -138,14 +152,29 @@ async function getUpcomingRenewalsList() {
 
     const daysLeft = getDaysUntilExpiry(mem.expiryDate);
 
-    // Only include if expired or expiring within 14 days
-    if (daysLeft > 14 && mem.status !== 'expired') continue;
+    // Include if expired or expiring within 14 days OR if remaining classes <= 2 ("count pole")
+    const isCountLow = mem.classLimit !== null && mem.remainingClasses !== null && mem.remainingClasses <= 2;
+    if (daysLeft > 14 && mem.status !== 'expired' && !isCountLow) continue;
 
     let tier = 'normal';
     let template = templates.upcoming7;
     let label = `${daysLeft} days remaining`;
 
-    if (daysLeft < 0 || mem.status === 'expired') {
+    if (mem.classLimit !== null && mem.remainingClasses !== null && mem.remainingClasses <= 2) {
+      if (mem.remainingClasses === 0) {
+        tier = 'expired';
+        template = 'URGENT: Dear {student_name}, all {package_name} class sessions have been completed. Please renew your membership fee ({amount_due}) to attend your next class!';
+        label = 'Classes Exhausted (0 left)';
+      } else if (mem.remainingClasses === 1) {
+        tier = 'urgent_1d';
+        template = 'Notice: Dear {student_name}, you have only 1 class remaining in your {package_name}. Please plan your fee renewal ({amount_due}) soon!';
+        label = '1 Class Left (Urgent)';
+      } else if (mem.remainingClasses === 2) {
+        tier = 'warning_3d';
+        template = 'Reminder: Dear {student_name}, you have 2 class sessions remaining in your {package_name}. Fee renewal: {amount_due}.';
+        label = '2 Classes Left';
+      }
+    } else if (daysLeft < 0 || mem.status === 'expired') {
       tier = 'expired';
       template = templates.expired;
       label = `Expired (${Math.abs(daysLeft)} days ago)`;
@@ -192,6 +221,8 @@ async function getUpcomingRenewalsList() {
       packageAmount: mem.packageAmount,
       balanceDue: mem.balanceDue,
       expiryDate: mem.expiryDate,
+      classLimit: mem.classLimit || null,
+      remainingClasses: mem.remainingClasses !== undefined ? mem.remainingClasses : null,
       daysLeft,
       tier,
       label,

@@ -16,25 +16,59 @@ function generateReceiptNumber() {
 async function createMembershipForStudent({
   studentId,
   packageId,
+  customPackageName = '',
+  customFeeAmount = null,
+  customDurationMonths = null,
+  customDurationDays = null,
+  customClassLimit = null,
   startDate = new Date(),
-  totalPaid = 0,
+  totalPaid = null,
   paymentMethod = 'Cash',
   transactionReference = '',
   receivedBy = null,
   branchId = null,
   notes = ''
 }) {
-  const pkg = await MembershipPackage.findById(packageId);
-  if (!pkg) {
-    throw new Error('Selected membership package not found');
+  let pkg = null;
+  if (packageId && packageId !== 'custom') {
+    pkg = await MembershipPackage.findById(packageId);
   }
 
   const start = new Date(startDate);
-  const expiry = calculateExpiryDate(start, pkg.durationMonths, pkg.durationDays);
+
+  // Duration & Date-to-Date auto expiry calculation
+  let durMonths = 1;
+  let durDays = 0;
+  if (customDurationMonths !== null && customDurationMonths !== undefined && customDurationMonths !== '') {
+    durMonths = Number(customDurationMonths);
+    durDays = Number(customDurationDays || 0);
+  } else if (pkg) {
+    durMonths = Number(pkg.durationMonths || 0);
+    durDays = Number(pkg.durationDays || 0);
+  }
+
+  const expiry = calculateExpiryDate(start, durMonths, durDays);
   const nextRenewal = new Date(expiry);
 
-  const amount = Number(pkg.feeAmount) || 0;
-  const paid = Number(totalPaid) || 0;
+  // Fee amount: custom fee takes precedence over default package fee
+  let amount = 0;
+  if (customFeeAmount !== null && customFeeAmount !== undefined && customFeeAmount !== '') {
+    amount = Number(customFeeAmount);
+  } else if (pkg) {
+    amount = Number(pkg.feeAmount) || 0;
+  }
+
+  // Class count limit ("count pole")
+  let classLimit = null;
+  if (customClassLimit !== null && customClassLimit !== undefined && customClassLimit !== '') {
+    classLimit = Number(customClassLimit);
+  } else if (pkg && pkg.classLimit) {
+    classLimit = Number(pkg.classLimit);
+  }
+
+  const paid = (totalPaid !== null && totalPaid !== undefined && totalPaid !== '')
+    ? Number(totalPaid)
+    : amount; // Default to full payment if not specified
   const balance = Math.max(0, amount - paid);
 
   let paymentStatus = 'pending';
@@ -48,20 +82,19 @@ async function createMembershipForStudent({
   const existingCount = await StudentMembership.countDocuments({ student: studentId });
   const cycleNumber = existingCount + 1;
 
-  // Initial remaining classes
-  const remaining = pkg.classLimit ? pkg.classLimit : null;
+  const pkgName = customPackageName || (pkg ? pkg.name : 'Customized Package');
 
   const membership = await StudentMembership.create({
     student: studentId,
-    package: pkg._id,
-    packageName: pkg.name,
+    package: pkg ? pkg._id : null,
+    packageName: pkgName,
     packageAmount: amount,
     startDate: start,
     expiryDate: expiry,
     nextRenewalDate: nextRenewal,
-    classLimit: pkg.classLimit || null,
+    classLimit: classLimit,
     attendedClasses: 0,
-    remainingClasses: remaining,
+    remainingClasses: classLimit !== null ? classLimit : null,
     status: 'active',
     paymentStatus,
     totalPaid: paid,
@@ -86,13 +119,13 @@ async function createMembershipForStudent({
       status: paid >= amount ? 'completed' : 'partial',
       branch: branchId,
       receivedBy,
-      notes: notes || `Initial package payment: ${pkg.name}`
+      notes: notes || `Initial package payment: ${pkg ? pkg.name : pkgName}`
     });
   }
 
   // Update student's current membership & package
   await Student.findByIdAndUpdate(studentId, {
-    currentPackage: pkg._id,
+    currentPackage: pkg ? pkg._id : null,
     currentMembership: membership._id,
     status: 'active'
   });
@@ -105,7 +138,7 @@ async function createMembershipForStudent({
     targetType: 'StudentMembership',
     details: {
       studentId,
-      packageName: pkg.name,
+      packageName: pkg ? pkg.name : pkgName,
       amount,
       paid,
       expiryDate: expiry

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   UserPlus,
@@ -17,7 +17,11 @@ import {
   ShieldAlert,
   ArrowUpDown,
   Sparkles,
-  Award
+  Award,
+  Camera,
+  Upload,
+  X,
+  Image as ImageIcon
 } from 'lucide-react';
 import Modal from '../components/Modal';
 import StatusBadge from '../components/StatusBadge';
@@ -51,12 +55,125 @@ export default function Students() {
     gender: 'Male',
     email: '',
     phone: '',
+    photo: '',
     packageId: '',
+    feeAmount: '',
+    initialPayment: '',
+    isCustomPackage: false,
+    customPackageName: '',
+    customModel: 'monthly',
+    customDurationMonths: 1,
+    customDurationDays: 0,
+    customClassLimit: 10,
     admissionDate: new Date().toISOString().slice(0, 10)
   });
   const [calculatedExpiry, setCalculatedExpiry] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
+
+  // Live Camera & Photo Upload states
+  const [isCameraActive, setIsCameraActive] = useState(false);
+  const [cameraError, setCameraError] = useState('');
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
+  const fileInputRef = useRef(null);
+
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current = null;
+    }
+    setIsCameraActive(false);
+    setCameraError('');
+  };
+
+  const startCamera = async () => {
+    setCameraError('');
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { width: { ideal: 640 }, height: { ideal: 640 }, facingMode: 'user' },
+        audio: false
+      });
+      streamRef.current = stream;
+      setIsCameraActive(true);
+    } catch (err) {
+      console.error('Camera access error:', err);
+      setCameraError('Unable to access webcam. Please check camera permissions in your browser.');
+      setIsCameraActive(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isCameraActive && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [isCameraActive]);
+
+  useEffect(() => {
+    return () => {
+      stopCamera();
+    };
+  }, []);
+
+  const capturePhoto = () => {
+    if (!videoRef.current) return;
+    const video = videoRef.current;
+    const canvas = document.createElement('canvas');
+    const size = Math.min(video.videoWidth || 400, video.videoHeight || 400);
+    canvas.width = 360;
+    canvas.height = 360;
+    const ctx = canvas.getContext('2d');
+    const startX = ((video.videoWidth || 400) - size) / 2;
+    const startY = ((video.videoHeight || 400) - size) / 2;
+    ctx.drawImage(video, startX, startY, size, size, 0, 0, 360, 360);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+    setFormData(prev => ({ ...prev, photo: dataUrl }));
+    stopCamera();
+  };
+
+  const handleFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file (PNG, JPG, JPEG, WEBP).');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxDim = 400;
+        let width = img.width;
+        let height = img.height;
+        if (width > height) {
+          if (width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          }
+        } else {
+          if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        setFormData(prev => ({ ...prev, photo: compressedDataUrl }));
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const removePhoto = () => {
+    setFormData(prev => ({ ...prev, photo: '' }));
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
 
   const { isAdmin } = useAuth();
 
@@ -101,32 +218,84 @@ export default function Students() {
 
   // Preview date calculation when package or admission date changes in modal
   useEffect(() => {
-    if (formData.packageId && formData.admissionDate) {
-      const selectedPkg = packages.find(p => String(p._id) === String(formData.packageId));
-      if (selectedPkg) {
-        api.calculateDates(formData.admissionDate, selectedPkg.durationMonths, selectedPkg.durationDays)
+    if (formData.admissionDate) {
+      if (formData.packageId === 'custom' || formData.isCustomPackage) {
+        const months = Number(formData.customDurationMonths || 1);
+        const days = Number(formData.customDurationDays || 0);
+        api.calculateDates(formData.admissionDate, months, days)
           .then(res => {
-            if (res.success) {
-              setCalculatedExpiry(res.expiryDate);
-            }
+            if (res.success) setCalculatedExpiry(res.expiryDate);
           })
           .catch(() => {});
+      } else if (formData.packageId) {
+        const selectedPkg = packages.find(p => String(p._id) === String(formData.packageId));
+        if (selectedPkg) {
+          api.calculateDates(formData.admissionDate, selectedPkg.durationMonths, selectedPkg.durationDays)
+            .then(res => {
+              if (res.success) setCalculatedExpiry(res.expiryDate);
+            })
+            .catch(() => {});
+        }
       }
     }
-  }, [formData.packageId, formData.admissionDate, packages]);
+  }, [formData.packageId, formData.isCustomPackage, formData.customDurationMonths, formData.customDurationDays, formData.admissionDate, packages]);
+
+  const handlePackageChange = (pkgId) => {
+    if (pkgId === 'custom') {
+      setFormData(prev => ({
+        ...prev,
+        packageId: 'custom',
+        isCustomPackage: true,
+        customPackageName: 'Customized Martial Arts Package',
+        customModel: 'monthly',
+        customDurationMonths: 1,
+        customDurationDays: 0,
+        customClassLimit: 10,
+        feeAmount: prev.feeAmount || '150',
+        initialPayment: prev.initialPayment || prev.feeAmount || '150'
+      }));
+    } else {
+      const selectedPkg = packages.find(p => String(p._id) === String(pkgId));
+      const fee = selectedPkg ? String(selectedPkg.feeAmount) : '';
+      setFormData(prev => ({
+        ...prev,
+        packageId: pkgId,
+        isCustomPackage: false,
+        feeAmount: fee,
+        initialPayment: fee
+      }));
+    }
+  };
+
+  const handleCloseModal = () => {
+    stopCamera();
+    setIsModalOpen(false);
+  };
 
   const handleOpenRegister = () => {
     setEditingStudent(null);
     setFormError('');
     setCalculatedExpiry('');
     setCustomArtMode(false);
+    stopCamera();
+    const firstPkg = packages[0];
+    const defaultFee = firstPkg ? String(firstPkg.feeAmount) : '120';
     setFormData({
       name: '',
       art: 'Karate',
       gender: 'Male',
       email: '',
       phone: '',
-      packageId: packages[0]?._id || '',
+      photo: '',
+      packageId: firstPkg?._id || '',
+      feeAmount: defaultFee,
+      initialPayment: defaultFee,
+      isCustomPackage: false,
+      customPackageName: '',
+      customModel: 'monthly',
+      customDurationMonths: 1,
+      customDurationDays: 0,
+      customClassLimit: 10,
       admissionDate: new Date().toISOString().slice(0, 10)
     });
     setIsModalOpen(true);
@@ -136,15 +305,29 @@ export default function Students() {
     setEditingStudent(student);
     setFormError('');
     setCalculatedExpiry('');
+    stopCamera();
     const isStandard = STANDARD_ARTS.includes(student.art);
     setCustomArtMode(!isStandard && Boolean(student.art));
+    const curPkg = student.currentPackage;
+    const curMem = student.currentMembership;
+    const fee = curMem ? String(curMem.packageAmount) : (curPkg ? String(curPkg.feeAmount) : '120');
+    const paid = curMem ? String(curMem.totalPaid) : fee;
     setFormData({
       name: student.name || '',
       art: student.art || 'Karate',
       gender: student.gender || 'Male',
       email: student.email || '',
       phone: student.phone || '',
-      packageId: student.currentPackage?._id || student.currentPackage || (packages[0]?._id || ''),
+      photo: student.photo || '',
+      packageId: curPkg?._id || curPkg || (packages[0]?._id || ''),
+      feeAmount: fee,
+      initialPayment: paid,
+      isCustomPackage: !curPkg && Boolean(curMem),
+      customPackageName: curMem?.packageName || '',
+      customModel: curMem?.classLimit ? 'class_pack' : 'monthly',
+      customDurationMonths: 1,
+      customDurationDays: 0,
+      customClassLimit: curMem?.classLimit || 10,
       admissionDate: student.joiningDate ? student.joiningDate.slice(0, 10) : new Date().toISOString().slice(0, 10)
     });
     setIsModalOpen(true);
@@ -162,7 +345,14 @@ export default function Students() {
         gender: formData.gender,
         email: formData.email,
         phone: formData.phone,
+        photo: formData.photo || '',
         packageId: formData.packageId,
+        customFeeAmount: formData.feeAmount ? Number(formData.feeAmount) : null,
+        initialPayment: formData.initialPayment ? Number(formData.initialPayment) : null,
+        customPackageName: formData.isCustomPackage ? formData.customPackageName : undefined,
+        customDurationMonths: formData.isCustomPackage ? Number(formData.customDurationMonths) : undefined,
+        customDurationDays: formData.isCustomPackage ? Number(formData.customDurationDays) : undefined,
+        customClassLimit: (formData.isCustomPackage && formData.customModel === 'class_pack') ? Number(formData.customClassLimit) : undefined,
         admissionDate: formData.admissionDate,
         joiningDate: formData.admissionDate
       };
@@ -172,7 +362,7 @@ export default function Students() {
       } else {
         await api.createStudent(payload);
       }
-      setIsModalOpen(false);
+      handleCloseModal();
       loadData();
     } catch (err) {
       setFormError(err.message || 'Operation failed');
@@ -475,10 +665,10 @@ export default function Students() {
         </div>
       </div>
 
-      {/* Registration / Edit Student Modal - Only Requested 7 Fields */}
+      {/* Registration / Edit Student Modal */}
       <Modal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={handleCloseModal}
         title={editingStudent ? `Edit Student: ${editingStudent.name}` : 'Register New Student'}
         maxWidth="max-w-xl"
       >
@@ -491,6 +681,115 @@ export default function Students() {
           )}
 
           <div className="space-y-4">
+            {/* Student Photo (Upload Image or Live Camera) */}
+            <div>
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5">
+                Student Photo (Upload Image or Live Camera)
+              </label>
+
+              {/* Hidden file input */}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleFileUpload}
+                className="hidden"
+              />
+
+              {isCameraActive ? (
+                <div className="p-3.5 rounded-2xl bg-gray-900 border border-samurai-500/50 text-center space-y-3 animate-in fade-in">
+                  <div className="relative mx-auto w-56 h-56 rounded-2xl overflow-hidden bg-black border-2 border-samurai-500 shadow-xl">
+                    <video
+                      ref={videoRef}
+                      autoPlay
+                      playsInline
+                      muted
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 border-2 border-dashed border-white/50 rounded-2xl pointer-events-none m-3"></div>
+                  </div>
+                  <div className="flex items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={capturePhoto}
+                      className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
+                    >
+                      <Camera className="w-4 h-4" />
+                      Capture Photo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={stopCamera}
+                      className="px-3.5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                      Cancel Camera
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center gap-4 p-3 rounded-2xl bg-gray-50 dark:bg-dojo-900 border border-gray-200 dark:border-gray-800">
+                  {/* Photo Avatar Preview */}
+                  <div className="relative w-16 h-16 rounded-2xl bg-samurai-600/10 text-samurai-600 border border-dashed border-gray-300 dark:border-gray-700 flex items-center justify-center overflow-hidden flex-shrink-0 font-black text-xl shadow-inner">
+                    {formData.photo ? (
+                      <img
+                        src={formData.photo}
+                        alt="Preview"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-gray-400">
+                        <ImageIcon className="w-6 h-6" />
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-dojo-850 hover:bg-gray-100 dark:hover:bg-dojo-800 text-xs font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                      >
+                        <Upload className="w-3.5 h-3.5 text-samurai-500" />
+                        Upload Image
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={startCamera}
+                        className="px-3 py-1.5 rounded-xl border border-samurai-500/30 bg-samurai-500/10 hover:bg-samurai-500 hover:text-white text-xs font-bold text-samurai-600 dark:text-samurai-400 flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                      >
+                        <Camera className="w-3.5 h-3.5" />
+                        Live Photo
+                      </button>
+
+                      {formData.photo && (
+                        <button
+                          type="button"
+                          onClick={removePhoto}
+                          className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-rose-500 hover:bg-rose-500/10 flex items-center gap-1 transition-all cursor-pointer"
+                          title="Remove photo"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          Remove
+                        </button>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-gray-400">
+                      Take a photo with your webcam or upload an image file (JPG, PNG).
+                    </p>
+                    {cameraError && (
+                      <p className="text-[11px] text-rose-500 font-medium">
+                        {cameraError}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
             {/* 1. Name */}
             <div>
               <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
@@ -597,32 +896,167 @@ export default function Students() {
               </div>
             </div>
 
-            {/* 6. Membership Package */}
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
-                  Membership Package *
-                </label>
-                {calculatedExpiry && (
-                  <span className="text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold px-2 py-0.5 rounded-md border border-emerald-500/20 flex items-center gap-1">
-                    <Sparkles className="w-3 h-3" />
-                    Auto Expiry: {calculatedExpiry}
-                  </span>
-                )}
+            {/* 6. Membership Package & Fee Customization */}
+            <div className="space-y-3 p-3.5 rounded-2xl bg-gray-50/80 dark:bg-dojo-900/60 border border-gray-200 dark:border-gray-800">
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
+                    Membership Package *
+                  </label>
+                  {calculatedExpiry && (
+                    <span className="text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold px-2 py-0.5 rounded-md border border-emerald-500/20 flex items-center gap-1">
+                      <Sparkles className="w-3 h-3" />
+                      Auto Expiry: {calculatedExpiry}
+                    </span>
+                  )}
+                </div>
+                <select
+                  required
+                  value={formData.packageId}
+                  onChange={(e) => handlePackageChange(e.target.value)}
+                  className="w-full p-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-dojo-850 text-sm focus:ring-2 focus:ring-samurai-500 focus:outline-none font-medium"
+                >
+                  <option value="">Select Package</option>
+                  {packages.map(p => (
+                    <option key={p._id} value={p._id}>
+                      {p.name} — {p.feeAmount} AED ({p.durationMonths ? `${p.durationMonths} Mo` : `${p.durationDays} Days`}{p.classLimit ? `, ${p.classLimit} classes` : ''})
+                    </option>
+                  ))}
+                  <option value="custom">Customized Package (Custom Fee & Duration)...</option>
+                </select>
               </div>
-              <select
-                required
-                value={formData.packageId}
-                onChange={(e) => setFormData({ ...formData, packageId: e.target.value })}
-                className="w-full p-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-sm focus:ring-2 focus:ring-samurai-500 focus:outline-none font-medium"
-              >
-                <option value="">Select Package</option>
-                {packages.map(p => (
-                  <option key={p._id} value={p._id}>
-                    {p.name} — {p.feeAmount} AED ({p.durationMonths ? `${p.durationMonths} Mo` : `${p.durationDays} Days`})
-                  </option>
-                ))}
-              </select>
+
+              {/* Customized Package Details */}
+              {formData.isCustomPackage && (
+                <div className="p-3 rounded-xl bg-white dark:bg-dojo-850 border border-samurai-500/30 space-y-3 animate-in fade-in">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-samurai-600 dark:text-samurai-400">
+                    Customized Package Setup
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold text-gray-600 dark:text-gray-400 mb-1">
+                        Custom Package Name
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.customPackageName}
+                        onChange={(e) => setFormData({ ...formData, customPackageName: e.target.value })}
+                        placeholder="e.g. VIP 1-Month Karate"
+                        className="w-full p-2 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-xs focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-gray-600 dark:text-gray-400 mb-1">
+                        Package Model
+                      </label>
+                      <select
+                        value={formData.customModel}
+                        onChange={(e) => setFormData({ ...formData, customModel: e.target.value })}
+                        className="w-full p-2 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-xs focus:outline-none font-medium"
+                      >
+                        <option value="monthly">Date-to-Date Monthly</option>
+                        <option value="class_pack">Class Count Limit (Count Pole)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {formData.customModel === 'monthly' ? (
+                    <div>
+                      <label className="block text-[11px] font-bold text-gray-600 dark:text-gray-400 mb-1">
+                        Duration (Months)
+                      </label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="36"
+                        value={formData.customDurationMonths}
+                        onChange={(e) => setFormData({ ...formData, customDurationMonths: e.target.value })}
+                        className="w-full p-2 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-xs focus:outline-none"
+                      />
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-bold text-gray-600 dark:text-gray-400 mb-1">
+                          Class Count Limit (Count Pole) *
+                        </label>
+                        <input
+                          type="number"
+                          min="1"
+                          max="100"
+                          value={formData.customClassLimit}
+                          onChange={(e) => setFormData({ ...formData, customClassLimit: e.target.value })}
+                          placeholder="e.g. 10 or 20 classes"
+                          className="w-full p-2 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-xs focus:outline-none font-bold"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-gray-600 dark:text-gray-400 mb-1">
+                          Valid Months
+                        </label>
+                        <input
+                          type="number"
+                          min="1"
+                          max="12"
+                          value={formData.customDurationMonths}
+                          onChange={(e) => setFormData({ ...formData, customDurationMonths: e.target.value })}
+                          className="w-full p-2 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-dojo-900 text-xs focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Fee Change Option & Payment */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-gray-200/60 dark:border-gray-800/60">
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
+                    Fee Amount (AED) * <span className="text-[11px] font-normal text-samurai-600 dark:text-samurai-400">(Editable)</span>
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    min="0"
+                    step="any"
+                    value={formData.feeAmount}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setFormData(prev => ({
+                        ...prev,
+                        feeAmount: val,
+                        initialPayment: prev.initialPayment === prev.feeAmount ? val : prev.initialPayment
+                      }));
+                    }}
+                    placeholder="Fee in AED"
+                    className="w-full p-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-dojo-850 text-sm font-bold text-emerald-600 dark:text-emerald-400 focus:ring-2 focus:ring-samurai-500 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
+                      Paid Amount (AED)
+                    </label>
+                    {formData.feeAmount && (
+                      <span className="text-[10px] font-bold text-gray-400">
+                        Due: {Math.max(0, (Number(formData.feeAmount) || 0) - (Number(formData.initialPayment) || 0))} AED
+                      </span>
+                    )}
+                  </div>
+                  <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    value={formData.initialPayment}
+                    onChange={(e) => setFormData({ ...formData, initialPayment: e.target.value })}
+                    placeholder="Amount paid today"
+                    className="w-full p-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-dojo-850 text-sm font-semibold focus:ring-2 focus:ring-samurai-500 focus:outline-none"
+                  />
+                </div>
+              </div>
             </div>
 
             {/* 7. Admission Date */}
@@ -647,7 +1081,7 @@ export default function Students() {
           <div className="flex justify-end gap-3 pt-3 border-t border-gray-100 dark:border-gray-800">
             <button
               type="button"
-              onClick={() => setIsModalOpen(false)}
+              onClick={handleCloseModal}
               className="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
               Cancel

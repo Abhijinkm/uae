@@ -52,14 +52,18 @@ export default function Login() {
 
         {/* Logo & Title */}
         <div className="text-center mb-8 relative">
-          <div className="w-16 h-16 rounded-2xl bg-samurai-600 flex items-center justify-center text-white mx-auto mb-4 shadow-xl shadow-samurai-600/30 text-3xl">
-            🥋
+          <div className="bg-black p-3.5 rounded-2xl border border-gray-800 shadow-2xl mx-auto mb-4 inline-block">
+            <img
+              src="/samurai-logo-transparent.png"
+              alt="Samurai Martial Arts Academy"
+              className="h-14 w-auto object-contain mx-auto"
+            />
           </div>
-          <h2 className="text-2xl font-black font-cinzel tracking-wider uppercase">
-            Samurai Academy
+          <h2 className="text-xl font-black tracking-wider uppercase font-cinzel text-gray-900 dark:text-white">
+            Samurai Martial Arts Academy
           </h2>
           <p className="text-xs uppercase tracking-widest text-samurai-600 dark:text-samurai-400 font-bold mt-1">
-            Attendance & Fee Reminder System
+            Student Attendance & Fee Reminder System
           </p>
         </div>
 

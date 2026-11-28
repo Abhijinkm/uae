@@ -238,6 +238,11 @@ export default function Reminders() {
                   </p>
                   <p className="text-gray-500 font-mono">
                     Expiry: {new Date(item.expiryDate).toLocaleDateString()}
+                    {item.classLimit ? (
+                      <span className="ml-2 font-bold text-amber-500">
+                        • {item.remainingClasses ?? 0}/{item.classLimit} classes left
+                      </span>
+                    ) : null}
                   </p>
                 </div>
 

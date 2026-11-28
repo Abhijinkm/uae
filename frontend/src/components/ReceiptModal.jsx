@@ -65,12 +65,18 @@ export default function ReceiptModal({ isOpen, onClose, receiptData }) {
         {/* Academy Header */}
         <div className="flex justify-between items-start pb-6 border-b-2 border-gray-100">
           <div>
-            <div className="flex items-center gap-2.5 mb-1">
-              <span className="text-3xl">🥋</span>
-              <h1 className="text-2xl font-black tracking-tight font-cinzel text-samurai-700">
-                {academy.name}
-              </h1>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="bg-black p-2 rounded-xl">
+                <img
+                  src="/samurai-logo-transparent.png"
+                  alt="Samurai Martial Arts Academy"
+                  className="h-8 w-auto object-contain"
+                />
+              </div>
             </div>
+            <h1 className="text-xl font-black tracking-tight font-cinzel text-samurai-700">
+              Samurai Martial Arts Academy
+            </h1>
             <p className="text-xs uppercase tracking-widest text-gold-600 font-bold mb-2">
               {academy.tagline}
             </p>

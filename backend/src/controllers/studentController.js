@@ -157,6 +157,11 @@ async function createStudent(req, res) {
       batch,
       instructor,
       packageId,
+      customPackageName,
+      customFeeAmount,
+      customDurationMonths,
+      customDurationDays,
+      customClassLimit,
       initialPayment,
       paymentMethod = 'Cash',
       transactionReference = '',
@@ -213,6 +218,7 @@ async function createStudent(req, res) {
         joiningDate: studentStartDate,
         status: 'active'
       };
+      if (photo !== undefined) updateData.photo = photo;
       if (branch) updateData.branch = branch;
       if (batch) updateData.batch = batch;
 
@@ -220,8 +226,8 @@ async function createStudent(req, res) {
 
       let membershipResult = null;
       if (packageId) {
-        let paidAmt = initialPayment !== undefined && initialPayment !== '' ? Number(initialPayment) : null;
-        if (paidAmt === null) {
+        let paidAmt = initialPayment !== undefined && initialPayment !== '' ? Number(initialPayment) : (customFeeAmount !== undefined && customFeeAmount !== '' ? Number(customFeeAmount) : null);
+        if (paidAmt === null && packageId !== 'custom') {
           const pkgObj = await MembershipPackage.findById(packageId);
           paidAmt = pkgObj ? Number(pkgObj.feeAmount) : 0;
         }
@@ -229,6 +235,11 @@ async function createStudent(req, res) {
         membershipResult = await createMembershipForStudent({
           studentId: existingStudent._id,
           packageId,
+          customPackageName,
+          customFeeAmount: customFeeAmount !== undefined && customFeeAmount !== '' ? Number(customFeeAmount) : null,
+          customDurationMonths: customDurationMonths !== undefined && customDurationMonths !== '' ? Number(customDurationMonths) : null,
+          customDurationDays: customDurationDays !== undefined && customDurationDays !== '' ? Number(customDurationDays) : null,
+          customClassLimit: customClassLimit !== undefined && customClassLimit !== '' ? Number(customClassLimit) : null,
           startDate: studentStartDate,
           totalPaid: paidAmt,
           paymentMethod: paymentMethod || 'Cash',
@@ -284,8 +295,8 @@ async function createStudent(req, res) {
     // If package selected, create initial membership with Date-to-Date calculation
     let membershipResult = null;
     if (packageId) {
-      let paidAmt = initialPayment !== undefined && initialPayment !== '' ? Number(initialPayment) : null;
-      if (paidAmt === null) {
+      let paidAmt = initialPayment !== undefined && initialPayment !== '' ? Number(initialPayment) : (customFeeAmount !== undefined && customFeeAmount !== '' ? Number(customFeeAmount) : null);
+      if (paidAmt === null && packageId !== 'custom') {
         const pkgObj = await MembershipPackage.findById(packageId);
         paidAmt = pkgObj ? Number(pkgObj.feeAmount) : 0;
       }
@@ -293,6 +304,11 @@ async function createStudent(req, res) {
       membershipResult = await createMembershipForStudent({
         studentId: newStudent._id,
         packageId,
+        customPackageName,
+        customFeeAmount: customFeeAmount !== undefined && customFeeAmount !== '' ? Number(customFeeAmount) : null,
+        customDurationMonths: customDurationMonths !== undefined && customDurationMonths !== '' ? Number(customDurationMonths) : null,
+        customDurationDays: customDurationDays !== undefined && customDurationDays !== '' ? Number(customDurationDays) : null,
+        customClassLimit: customClassLimit !== undefined && customClassLimit !== '' ? Number(customClassLimit) : null,
         startDate: studentData.joiningDate,
         totalPaid: paidAmt,
         paymentMethod: paymentMethod || 'Cash',
