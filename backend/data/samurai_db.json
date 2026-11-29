@@ -48,7 +48,7 @@
       "isActive": true,
       "_id": "ab8cc5c7d1bbbf2ce5b3207a",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.923Z"
+      "updatedAt": "2026-11-28T15:57:32.129Z"
     },
     {
       "name": "Chun-Li Zhang",
@@ -61,7 +61,7 @@
       "isActive": true,
       "_id": "7ea2aee81668d22de2ae9de9",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.923Z"
+      "updatedAt": "2026-11-28T15:57:17.901Z"
     },
     {
       "name": "Ken Masters",
@@ -87,7 +87,7 @@
       "isActive": true,
       "_id": "9b1ea76863aca711bf448968",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.923Z"
+      "updatedAt": "2026-11-28T15:57:21.524Z"
     },
     {
       "name": "Cammy White",
@@ -100,7 +100,7 @@
       "isActive": true,
       "_id": "a524b68f6314df786ce416f6",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.923Z"
+      "updatedAt": "2026-11-28T15:57:24.763Z"
     },
     {
       "name": "Bruce Wayne",
@@ -123,10 +123,10 @@
       "studentId": "c560e397972fc212de5c1951",
       "phone": "+919567964340",
       "branch": null,
-      "isActive": true,
+      "isActive": false,
       "_id": "e7a2ec37827c1a693cd57f05",
       "createdAt": "2026-11-20T08:20:25.839Z",
-      "updatedAt": "2026-11-20T08:20:25.839Z"
+      "updatedAt": "2026-11-28T16:01:07.820Z"
     },
     {
       "name": "vindas",
@@ -139,7 +139,7 @@
       "isActive": true,
       "_id": "a430501cfc417f5195189bb7",
       "createdAt": "2026-11-20T08:22:10.412Z",
-      "updatedAt": "2026-11-20T08:22:10.412Z"
+      "updatedAt": "2026-11-28T15:57:13.065Z"
     },
     {
       "name": "Maya (Sibling)",
@@ -595,7 +595,7 @@
       "notes": "Initial registration package - Kung Fu",
       "_id": "ec5d75739c09d5770cd8220a",
       "createdAt": "2026-11-20T08:20:25.755Z",
-      "updatedAt": "2026-11-20T08:20:25.755Z"
+      "updatedAt": "2026-11-28T15:52:01.773Z"
     },
     {
       "student": "684d3596bf7cbef3f6fad4c3",
@@ -721,7 +721,7 @@
       "notes": "Initial registration package - Kung Fu",
       "_id": "a517dc4a0834a7f1ee0abaff",
       "createdAt": "2026-11-28T07:42:05.509Z",
-      "updatedAt": "2026-11-28T07:42:05.510Z"
+      "updatedAt": "2026-11-28T16:01:15.838Z"
     },
     {
       "student": "7d807b045962d2818225d4b2",
@@ -800,10 +800,10 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "be3a1775dd1b2755db71c053",
       "instructor": "3cc4817bcdb2445970e054ad",
-      "status": "inactive",
+      "status": "active",
       "_id": "e167c8d3322b37176747301c",
       "createdAt": "2026-11-19T18:35:16.922Z",
-      "updatedAt": "2026-11-25T11:52:57.574Z",
+      "updatedAt": "2026-11-28T15:57:32.128Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "aab4389c2f7f79a58c8f7b1b",
       "userId": "ab8cc5c7d1bbbf2ce5b3207a",
@@ -821,10 +821,10 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "b2b5e2f57be5eb2255c08768",
       "instructor": "f154cfa4f14a699ee8aa9a40",
-      "status": "inactive",
+      "status": "active",
       "_id": "85057c8270c8ee94777062f6",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-28T07:47:45.345Z",
+      "updatedAt": "2026-11-28T15:57:17.900Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "172c8f92cdc590a18ecc6abf",
       "userId": "7ea2aee81668d22de2ae9de9",
@@ -863,10 +863,10 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "8165889cc55530f6873e9cc8",
       "instructor": "1aecf8812526028e8e25187e",
-      "status": "inactive",
+      "status": "active",
       "_id": "93f8ddd80cebecd916b9b18d",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:16.923Z",
+      "updatedAt": "2026-11-28T15:57:21.524Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "fc34f7f55ac534b9687a72d1",
       "userId": "9b1ea76863aca711bf448968",
@@ -884,10 +884,10 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "b2b5e2f57be5eb2255c08768",
       "instructor": "f154cfa4f14a699ee8aa9a40",
-      "status": "inactive",
+      "status": "active",
       "_id": "67912969711c2c5a9ac36991",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-19T18:35:18.935Z",
+      "updatedAt": "2026-11-28T15:57:24.763Z",
       "currentPackage": "46190eb820e900bfb6ecf59e",
       "currentMembership": "cec04a674b00d24e2cf9ef37",
       "userId": "a524b68f6314df786ce416f6",
@@ -945,10 +945,10 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "8165889cc55530f6873e9cc8",
       "instructor": "1aecf8812526028e8e25187e",
-      "status": "inactive",
+      "status": "active",
       "_id": "693de64804cc7994d30b0b51",
       "createdAt": "2026-11-19T18:35:16.923Z",
-      "updatedAt": "2026-11-25T11:52:57.575Z",
+      "updatedAt": "2026-11-28T15:57:28.165Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "616e60fd690dae9e60fac2c3",
       "art": "Karate"
@@ -1041,7 +1041,7 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "18e81681a18f7bee4c5f7eb0",
       "instructor": "1aecf8812526028e8e25187e",
-      "status": "inactive",
+      "status": "active",
       "emergencyContact": {
         "name": "",
         "phone": "",
@@ -1049,7 +1049,7 @@
       },
       "_id": "684d3596bf7cbef3f6fad4c3",
       "createdAt": "2026-11-20T08:22:10.241Z",
-      "updatedAt": "2026-11-20T14:36:23.044Z",
+      "updatedAt": "2026-11-28T15:57:13.063Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "3a4b0df69afe04b59e778c7d",
       "userId": "a430501cfc417f5195189bb7"
@@ -1122,7 +1122,7 @@
       "branch": "9eb1d211f7964f57182ac008",
       "batch": "18e81681a18f7bee4c5f7eb0",
       "instructor": "1aecf8812526028e8e25187e",
-      "status": "active",
+      "status": "inactive",
       "emergencyContact": {
         "name": "",
         "phone": "",
@@ -1130,7 +1130,7 @@
       },
       "_id": "205ad174fd686bd8e6acadcd",
       "createdAt": "2026-11-28T07:42:05.507Z",
-      "updatedAt": "2026-11-28T07:42:05.888Z",
+      "updatedAt": "2026-11-28T16:01:07.820Z",
       "currentPackage": "25555cb63027d6ee8f7e3986",
       "currentMembership": "a517dc4a0834a7f1ee0abaff",
       "userId": "e7a2ec37827c1a693cd57f05"
@@ -4036,6 +4036,123 @@
       "_id": "f2d28cdc6bcb5fe0e3a5bfc8",
       "createdAt": "2026-11-28T15:34:25.794Z",
       "updatedAt": "2026-11-28T15:34:25.794Z"
+    },
+    {
+      "action": "REACTIVATE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "684d3596bf7cbef3f6fad4c3",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-013",
+        "newStatus": "active"
+      },
+      "_id": "8cd48e0b68d1bcf2202be2ee",
+      "createdAt": "2026-11-28T15:57:13.067Z",
+      "updatedAt": "2026-11-28T15:57:13.067Z"
+    },
+    {
+      "action": "REACTIVATE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "85057c8270c8ee94777062f6",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-003",
+        "newStatus": "active"
+      },
+      "_id": "41bf92b2d45fe9c870bb3c94",
+      "createdAt": "2026-11-28T15:57:17.901Z",
+      "updatedAt": "2026-11-28T15:57:17.901Z"
+    },
+    {
+      "action": "REACTIVATE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "93f8ddd80cebecd916b9b18d",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-005",
+        "newStatus": "active"
+      },
+      "_id": "8097dbf48081ea429aebecee",
+      "createdAt": "2026-11-28T15:57:21.525Z",
+      "updatedAt": "2026-11-28T15:57:21.525Z"
+    },
+    {
+      "action": "REACTIVATE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "67912969711c2c5a9ac36991",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-006",
+        "newStatus": "active"
+      },
+      "_id": "c33e28b83a3b1513d9b1c9b6",
+      "createdAt": "2026-11-28T15:57:24.763Z",
+      "updatedAt": "2026-11-28T15:57:24.763Z"
+    },
+    {
+      "action": "REACTIVATE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "693de64804cc7994d30b0b51",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-009",
+        "newStatus": "active"
+      },
+      "_id": "8d043df6a0c92eba7ed854ab",
+      "createdAt": "2026-11-28T15:57:28.166Z",
+      "updatedAt": "2026-11-28T15:57:28.166Z"
+    },
+    {
+      "action": "REACTIVATE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "e167c8d3322b37176747301c",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-002",
+        "newStatus": "active"
+      },
+      "_id": "97295e42ef9d2d711a8b300b",
+      "createdAt": "2026-11-28T15:57:32.129Z",
+      "updatedAt": "2026-11-28T15:57:32.129Z"
+    },
+    {
+      "action": "DEACTIVATE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "205ad174fd686bd8e6acadcd",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-016",
+        "newStatus": "inactive"
+      },
+      "_id": "45d0b05b52d77834adbbee88",
+      "createdAt": "2026-11-28T15:57:40.289Z",
+      "updatedAt": "2026-11-28T15:57:40.289Z"
+    },
+    {
+      "action": "REACTIVATE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "205ad174fd686bd8e6acadcd",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-016",
+        "newStatus": "active"
+      },
+      "_id": "d34acee32954546a3ac68c89",
+      "createdAt": "2026-11-28T16:00:52.256Z",
+      "updatedAt": "2026-11-28T16:00:52.256Z"
+    },
+    {
+      "action": "DEACTIVATE_STUDENT",
+      "performedBy": "a24ce52d6c48812a5baa7531",
+      "targetId": "205ad174fd686bd8e6acadcd",
+      "targetType": "Student",
+      "details": {
+        "studentId": "SAM-2026-016",
+        "newStatus": "inactive"
+      },
+      "_id": "77ec1beb512678f9a2d34a88",
+      "createdAt": "2026-11-28T16:01:07.820Z",
+      "updatedAt": "2026-11-28T16:01:07.820Z"
     }
   ],
   "Settings": [
